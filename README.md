@@ -24,5 +24,6 @@ npm test
 - `GET /api/rooms?date=YYYY-MM-DD&startTime=HH:mm&endTime=HH:mm`
 - `GET /api/reservations?date=YYYY-MM-DD`
 - `POST /api/reservations`
+- `DELETE /api/reservations/{reservationId}`：取消预约。成功返回 `204`（空响应体）；预约不存在或已取消返回 `404`（`{"error":"预约不存在或已取消"}`）；预约 ID 缺失或格式不合法返回 `400`（`{"error":"预约 ID 格式不合法"}`）。
 
 当前数据保存在进程内存中，仅用于 LoopForge 多仓教程演示。容器重启后预约记录会重置。
